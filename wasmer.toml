@@ -1,0 +1,24 @@
+[package]
+name = "your-wasmer-namespace/kenya-university-learning-portal"
+version = "1.0.0"
+description = "Kenya University Learning Portal"
+readme = "README.md"
+
+[dependencies]
+"wasmer/edgejs" = "0.2.0"
+
+[fs]
+"/app/server.js" = "server.js"
+"/app/index.html" = "index.html"
+"/app/app.js" = "app.js"
+"/app/styles.css" = "styles.css"
+"/app/vendor/jspdf.umd.min.js" = "vendor/jspdf.umd.min.js"
+
+[[command]]
+name = "start"
+module = "wasmer/edgejs:node"
+runner = "wasmer/edgejs"
+
+[command.annotations.wasi]
+main-args = ["/app/server.js"]
+env = ["PORT=80", "LMS_STORAGE_PATH=/data"]
